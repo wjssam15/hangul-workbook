@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>한글 따라쓰기 교재</title>
+<meta name="claude:search" content="유아용 한글 읽기·따라쓰기 교재 시험본입니다. 받침 없는 글자(가갸거겨…히)를 자음별로 익히고, 받침 ㄱ부터 ㅎ까지 하나씩(각낙닥…핳) 읽고 회색 글자 위에 따라 쓰며 빈칸에 혼자 써 봅니다. 십자 안내선이 있는 칸과 낱말 따라 쓰기가 있고, 자주 쓰는 받침·겹모음 글자를 그림 낱말 카드로 익히고, 부록으로 그림 이야기책 5권(받침 없음, 겹모음 조금, 받침 조금, 둘 다, 자주 쓰는 글자)이 단계별로 들어 있는 인쇄용 학습지입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--desk:light-dark(#ffe27a,#24211a);--ink:#1d1b16;--soft:#5d6371;--line:#98a1b0;--guide:#d3d9e3;--trace:#c2c8d2;--y:#ffcf3a;--b:#2f7fe0;--c:#ff6b5a;--paper:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.jua{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.05;margin:0}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px max(16px,4vw);background:var(--desk)}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:5;justify-content:center}}
+nav a{flex:none;padding:10px 18px;border-radius:999px;background:var(--paper);color:var(--ink);text-decoration:none;font:17px/1.4 Jua,sans-serif}
+nav a:focus-visible,.step:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+main{padding:0 16px 40px}
+.sheet{background:var(--paper);color:var(--ink);max-width:860px;margin:18px auto;padding:clamp(18px,4.5vw,48px);border-radius:16px;box-shadow:0 2px 0 rgba(0,0,0,.07),0 14px 30px rgba(0,0,0,.08);position:relative}
+.no{position:absolute;right:18px;top:12px;font-size:13px;color:#9aa1ad}
+@media(max-width:600px){.no{position:static;display:block;text-align:right;margin:-6px 0 8px}}
+.tag{font-size:14px;color:var(--soft);margin:0 0 10px}
+.sh{display:flex;gap:18px;align-items:center;margin-bottom:8px}
+.tile{flex:none;width:clamp(68px,12vw,96px);aspect-ratio:1;border-radius:20px;display:grid;place-items:center;font:clamp(42px,8vw,64px)/1 Jua,sans-serif;background:var(--y)}
+.s2 .tile{background:var(--b);color:#fff}
+.sh h2{font-size:clamp(30px,5vw,44px)}
+.sh p{margin:8px 0 0;color:var(--soft);font-size:18px;letter-spacing:.02em}
+.lab{font:20px/1.3 Jua,sans-serif;margin:24px 0 8px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.lab small{font:14px "Noto Sans KR",sans-serif;color:var(--soft)}
+.row{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));container-type:inline-size;border-top:1.5px solid var(--line);border-left:1.5px solid var(--line)}
+.row+.row{border-top:0}
+.b{aspect-ratio:1;border-right:1.5px solid var(--line);border-bottom:1.5px solid var(--line);display:grid;place-items:center;position:relative;isolation:isolate;line-height:1;font-size:calc(100cqi / var(--n) * .6)}
+.b::before,.b::after{content:"";position:absolute;z-index:-1;border:0 dashed var(--guide)}
+.b::before{left:50%;top:0;bottom:0;border-left-width:1px}
+.b::after{top:50%;left:0;right:0;border-top-width:1px}
+.t{color:var(--trace)}
+.n{display:block;font-size:13px;color:var(--soft);text-align:center;margin-top:4px}
+.names{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px 28px}
+.wd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.wd b{font:24px/1 Jua,sans-serif;min-width:3.8em}
+.wb{display:flex;border-left:1.5px solid var(--line);border-top:1.5px solid var(--line)}
+.wb .b{width:46px;font-size:28px}
+.wb .b.gap1{border-left:3px solid var(--line)}
+.tip{margin-top:24px;padding:14px 18px;border-radius:12px;background:#eaf2ff;font-size:16px}
+.s1 .tip,.ready .tip{background:#fff5cc}
+.tip b{font-family:Jua,sans-serif;font-weight:400;font-size:18px;margin-right:6px}
+.scroll{overflow-x:auto}
+.chart{border-collapse:collapse;width:100%;font-size:clamp(16px,2.4vw,22px);text-align:center;margin-top:18px}
+.chart th,.chart td{border:1px solid #e1e5ec;padding:7px 4px}
+.chart th{background:#fff2bf;font:inherit;font-family:Jua,sans-serif}
+.s2 .chart th{background:#e2eeff}
+.chart td{font-weight:500}
+.cover{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:center}
+@media(max-width:660px){.cover{grid-template-columns:minmax(0,1fr)}}
+.cover h1{font-size:clamp(42px,7vw,64px)}
+.lead{font-size:17px;color:var(--soft);margin:14px 0 0;max-width:34em}
+.steps{display:grid;gap:10px;margin-top:22px}
+.step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;padding:12px 14px;border-radius:14px;background:#fff5cc;color:var(--ink);text-decoration:none}
+.step i{font:normal 28px/1 Jua,sans-serif;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--y)}
+.step b{font:20px/1.2 Jua,sans-serif;display:block}
+.step span{font-size:15px;color:var(--soft)}
+.step.b2{background:#e6f0ff}.step.b2 i{background:var(--b);color:#fff}
+.step.b3{background:#ffe6e1}.step.b3 i{background:var(--c);color:#fff}
+.art svg{width:100%;height:auto;display:block}
+.book{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;margin-top:20px}
+.pg{border:2px solid #f0e2c4;border-radius:16px;overflow:hidden;background:#fffdf6;display:flex;flex-direction:column;break-inside:avoid}
+.pg svg{display:block;width:100%;height:auto}
+.tx{padding:16px 22px 6px;font-size:clamp(26px,4.4vw,34px);line-height:1.6;font-weight:500;flex:1}
+.tx p{margin:0}
+.pn{font-size:13px;color:#a99a7c;text-align:right;padding:0 16px 10px}
+.pg.front .tx{font:clamp(34px,6vw,46px)/1.2 Jua,sans-serif;text-align:center;padding:20px}
+.pg.front .tx small{display:block;font:15px/1.5 "Noto Sans KR",sans-serif;color:var(--soft);margin-top:8px}
+.fcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:16px}
+.fc{border:2px solid #d8f0e4;border-radius:14px;padding:10px;text-align:center;background:#fbfffd;break-inside:avoid}
+.fc svg{width:72%;height:auto;display:block;margin:0 auto}
+.fs{font:44px/1 Jua,sans-serif;margin-top:4px}
+.fw{font:500 22px/1.3 "Noto Sans KR",sans-serif;margin-top:4px}
+.fw .nw{color:#e2402f}
+.fm{font-size:13px;color:var(--soft);margin-top:2px}
+.fx{justify-content:center;margin-top:8px;display:inline-flex}
+.fx .b{width:38px;font-size:24px}
+.s4 .tile{background:#1fa67a;color:#fff}
+.s4 .tip{background:#e3f6ee}
+.step.b4{background:#e3f6ee}.step.b4 i{background:#1fa67a;color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+.chips span{font:16px/1.3 "Noto Sans KR",sans-serif;padding:6px 12px;border-radius:999px;background:#ffe6e1}
+.pre{font:500 20px/1.6 "Noto Sans KR",sans-serif;margin-top:14px}
+.bk>.tog{margin-top:6px}
+.tog{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--c);background:#fff;color:var(--ink);font:17px Jua,sans-serif;cursor:pointer}
+.tog:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.tog[aria-pressed=true]{background:var(--c);color:#fff}
+.hl .nw{color:#e2402f}
+.s3 .tile{background:var(--c);color:#fff}
+.guide h3{font-size:24px;margin:26px 0 8px}
+.guide ul{margin:0;padding-left:1.2em}
+.guide li{margin:6px 0}
+.snd{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin-top:10px}
+.snd div{background:#f4f6fa;border-radius:10px;padding:10px 12px}
+.snd b{font:22px/1.2 Jua,sans-serif;display:block}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+@media print{
+ @page{size:A4;margin:11mm}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{background:#fff}
+ nav,.tog{display:none}
+ .fcs{grid-template-columns:repeat(5,1fr)}
+ main{padding:0}
+ .sheet{box-shadow:none;margin:0;max-width:none;border-radius:0;padding:0;break-after:page}
+ .book{grid-template-columns:1fr 1fr;gap:10px}
+ .tx{font-size:24px}
+ .cover{grid-template-columns:1.1fr .9fr}
+}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+ <defs>
+  <linearGradient id="gDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd0ff"/><stop offset="1" stop-color="#e8f7ff"/></linearGradient>
+  <linearGradient id="gEve" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9e6b"/><stop offset="1" stop-color="#ffe3b5"/></linearGradient>
+  <linearGradient id="gSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f93f0"/><stop offset="1" stop-color="#1f62c7"/></linearGradient>
+  <symbol id="duck" viewBox="0 0 100 100">
+   <ellipse cx="46" cy="93" rx="28" ry="4" fill="#000" opacity=".13"/>
+   <path d="M40 86v7M53 86v7" stroke="#ff8c1a" stroke-width="3.5" stroke-linecap="round"/>
+   <path d="M18 62 4 48l18 4Z" fill="#f2b400"/>
+   <ellipse cx="44" cy="67" rx="30" ry="21" fill="#ffd23f"/>
+   <path d="M18 72q26 18 54 0q-6 16-27 16T18 72Z" fill="#f2b400" opacity=".55"/>
+   <ellipse cx="40" cy="64" rx="15" ry="9" fill="#f2b400" transform="rotate(-12 40 64)"/>
+   <circle cx="68" cy="38" r="17" fill="#ffd23f"/>
+   <circle cx="63" cy="31" r="5" fill="#fff" opacity=".35"/>
+   <path d="M83 35q14 3 1 11Z" fill="#ff8c1a"/>
+   <circle cx="72" cy="34" r="2.9" fill="#222"/>
+   <circle cx="70" cy="44" r="3.6" fill="#ff8f7a" opacity=".6"/>
+  </symbol>
+  <symbol id="spider" viewBox="0 0 100 100">
+   <g stroke="#3d3d5c" stroke-width="3.5" fill="none" stroke-linecap="round">
+    <path d="M42 56Q28 38 12 44"/><path d="M42 60Q26 52 8 60"/><path d="M42 64Q26 66 10 78"/><path d="M44 68Q32 78 20 92"/>
+    <path d="M58 56Q72 38 88 44"/><path d="M58 60Q74 52 92 60"/><path d="M58 64Q74 66 90 78"/><path d="M56 68Q68 78 80 92"/>
+   </g>
+   <circle cx="50" cy="64" r="16" fill="#4a4a6c"/>
+   <circle cx="44" cy="58" r="5" fill="#fff" opacity=".15"/>
+   <circle cx="50" cy="40" r="12" fill="#5c5c84"/>
+   <circle cx="45" cy="38" r="4" fill="#fff"/><circle cx="55" cy="38" r="4" fill="#fff"/>
+   <circle cx="46" cy="39" r="2" fill="#222"/><circle cx="56" cy="39" r="2" fill="#222"/>
+   <path d="M45 45q5 4 10 0" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="raccoon" viewBox="0 0 100 100">
+   <ellipse cx="50" cy="94" rx="26" ry="4" fill="#000" opacity=".13"/>
+   <path d="M68 82q22-2 22-24" stroke="#8a7f74" stroke-width="10" fill="none" stroke-linecap="round"/>
+   <path d="M84 70l7 3M87 62l7 1" stroke="#3d3530" stroke-width="3" stroke-linecap="round"/>
+   <ellipse cx="50" cy="78" rx="22" ry="15" fill="#8a7f74"/>
+   <ellipse cx="50" cy="82" rx="12" ry="8" fill="#b7ab9d"/>
+   <path d="M24 32 28 10l14 14ZM76 32 72 10 58 24Z" fill="#8a7f74"/>
+   <ellipse cx="50" cy="42" rx="28" ry="23" fill="#a39689"/>
+   <path d="M24 42q12-12 26-2 14-10 26 2-12 12-26 4-14 8-26-4Z" fill="#3d3530"/>
+   <circle cx="38" cy="41" r="3.6" fill="#fff"/><circle cx="62" cy="41" r="3.6" fill="#fff"/>
+   <circle cx="38.5" cy="41.5" r="1.8" fill="#222"/><circle cx="62.5" cy="41.5" r="1.8" fill="#222"/>
+   <ellipse cx="50" cy="55" rx="11" ry="8" fill="#f1e8dc"/>
+   <ellipse cx="50" cy="51" rx="3.6" ry="2.6" fill="#222"/>
+  </symbol>
+  <symbol id="hippo" viewBox="0 0 100 100">
+   <ellipse cx="50" cy="95" rx="34" ry="4" fill="#000" opacity=".13"/>
+   <ellipse cx="50" cy="76" rx="36" ry="18" fill="#7a71bb"/>
+   <path d="M30 88v6M70 88v6" stroke="#6a61aa" stroke-width="8" stroke-linecap="round"/>
+   <ellipse cx="30" cy="21" rx="6" ry="5" fill="#7a71bb"/><ellipse cx="70" cy="21" rx="6" ry="5" fill="#7a71bb"/>
+   <ellipse cx="50" cy="38" rx="28" ry="20" fill="#9189d4"/>
+   <ellipse cx="50" cy="57" rx="27" ry="17" fill="#aaa2e3"/>
+   <ellipse cx="42" cy="54" rx="3" ry="2.2" fill="#5b5394"/><ellipse cx="58" cy="54" rx="3" ry="2.2" fill="#5b5394"/>
+   <path d="M38 64q12 7 24 0" stroke="#5b5394" stroke-width="2" fill="none" stroke-linecap="round"/>
+   <circle cx="38" cy="29" r="6" fill="#fff"/><circle cx="62" cy="29" r="6" fill="#fff"/>
+   <circle cx="39" cy="30" r="3" fill="#222"/><circle cx="63" cy="30" r="3" fill="#222"/>
+   <circle cx="31" cy="60" r="4" fill="#ff9fb0" opacity=".5"/><circle cx="69" cy="60" r="4" fill="#ff9fb0" opacity=".5"/>
+  </symbol>
+  <symbol id="cloud" viewBox="0 0 100 50">
+   <ellipse cx="30" cy="32" rx="22" ry="14" fill="currentColor"/><ellipse cx="55" cy="24" rx="24" ry="18" fill="currentColor"/><ellipse cx="76" cy="34" rx="18" ry="12" fill="currentColor"/>
+  </symbol>
+  <linearGradient id="gRain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fa1b8"/><stop offset="1" stop-color="#d9e2ec"/></linearGradient>
+  <linearGradient id="gNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#18245a"/><stop offset="1" stop-color="#4b5ca8"/></linearGradient>
+  <symbol id="frog" viewBox="0 0 100 100">
+   <ellipse cx="50" cy="94" rx="30" ry="4" fill="#000" opacity=".13"/>
+   <path d="M22 88q-10-14 8-20M78 88q10-14-8-20" stroke="#4fa83a" stroke-width="9" fill="none" stroke-linecap="round"/>
+   <ellipse cx="50" cy="72" rx="28" ry="20" fill="#5db83e"/>
+   <ellipse cx="50" cy="78" rx="17" ry="12" fill="#d9f2b8"/>
+   <ellipse cx="50" cy="50" rx="27" ry="18" fill="#7bd055"/>
+   <circle cx="34" cy="34" r="10" fill="#7bd055"/><circle cx="66" cy="34" r="10" fill="#7bd055"/>
+   <circle cx="34" cy="33" r="6" fill="#fff"/><circle cx="66" cy="33" r="6" fill="#fff"/>
+   <circle cx="35" cy="34" r="3" fill="#222"/><circle cx="67" cy="34" r="3" fill="#222"/>
+   <path d="M36 55q14 10 28 0" stroke="#2f6b22" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+   <circle cx="28" cy="54" r="4" fill="#ff9f8f" opacity=".55"/><circle cx="72" cy="54" r="4" fill="#ff9f8f" opacity=".55"/>
+  </symbol>
+  <symbol id="cake" viewBox="0 0 100 100">
+   <ellipse cx="50" cy="90" rx="42" ry="7" fill="#e6e6ef"/>
+   <rect x="16" y="54" width="68" height="34" rx="6" fill="#ff9fb3"/>
+   <rect x="16" y="73" width="68" height="5" fill="#ff7a96"/>
+   <path d="M16 60q0-6 6-6h56q6 0 6 6v4q-6 7-11 0-6 7-11 0-6 7-11 0-6 7-11 0-6 7-11 0-6 7-12 0Z" fill="#fff"/>
+   <g fill="#e2402f"><circle cx="28" cy="70" r="3"/><circle cx="50" cy="69" r="3"/><circle cx="72" cy="70" r="3"/></g>
+   <g fill="#7fb8ff"><rect x="25" y="34" width="5" height="20" rx="2"/><rect x="36" y="34" width="5" height="20" rx="2"/><rect x="47.5" y="34" width="5" height="20" rx="2"/><rect x="59" y="34" width="5" height="20" rx="2"/><rect x="70" y="34" width="5" height="20" rx="2"/></g>
+   <g fill="#ffb020"><ellipse cx="27.5" cy="29" rx="3" ry="5"/><ellipse cx="38.5" cy="29" rx="3" ry="5"/><ellipse cx="50" cy="29" rx="3" ry="5"/><ellipse cx="61.5" cy="29" rx="3" ry="5"/><ellipse cx="72.5" cy="29" rx="3" ry="5"/></g>
+  </symbol>
+  <symbol id="tree" viewBox="0 0 100 120">
+   <rect x="44" y="70" width="12" height="48" rx="3" fill="#8b5a33"/>
+   <circle cx="50" cy="48" r="34" fill="#5fae3e"/><circle cx="30" cy="64" r="20" fill="#4f9a33"/><circle cx="72" cy="62" r="22" fill="#4f9a33"/><circle cx="40" cy="34" r="10" fill="#8bd166" opacity=".6"/>
+  </symbol>
+  <symbol id="ball" viewBox="0 0 100 100">
+   <circle cx="50" cy="52" r="40" fill="#ff6b5a"/><path d="M14 42q36 16 72 0" stroke="#fff" stroke-width="8" fill="none"/><path d="M50 12q-18 40 0 80" stroke="#ffd23f" stroke-width="8" fill="none"/><circle cx="36" cy="34" r="8" fill="#fff" opacity=".35"/>
+  </symbol>
+ </defs>
+</svg>
+
+<nav class="scroll" aria-label="교재 차례">
+ <a href="#top">처음</a><a href="#ready">준비</a><a href="#s1">1단계 받침 없는 글자</a><a href="#s2">2단계 받침</a><a href="#s3">3단계 자주 쓰는 글자</a><a href="#book">부록 이야기책</a><a href="#guide">부모님께</a>
+</nav>
+
+<main>
+<section class="sheet" id="top">
+ <div class="cover">
+  <div>
+   <p class="tag">시험본 · 2026년 12월</p>
+   <h1>한 글자씩<br>한글 놀이</h1>
+   <p class="lead">받침 없는 글자부터 받침 ㄱ~ㅎ까지 차례대로 읽고 따라 쓰는 교재예요. 부록에는 혼자 읽을 수 있는 이야기책 5권이 단계별로 들어 있어요.</p>
+   <div class="steps">
+    <a class="step" href="#ready"><i>0</i><span><b>준비</b>자음 14개 · 모음 10개</span></a>
+    <a class="step" href="#s1"><i>1</i><span><b>받침 없는 글자</b>가 갸 거 겨 … 히 · 140자 · 14장</span></a>
+    <a class="step b2" href="#s2"><i>2</i><span><b>받침 하나씩</b>각 낙 닥 … 갛 낳 … 핳 · 196자 · 14장</span></a>
+    <a class="step b4" href="#s3"><i>3</i><span><b>자주 쓰는 글자</b>겹모음 12자 · 받침 20자 · 그림 낱말</span></a>
+    <a class="step b3" href="#book"><i>+</i><span><b>부록 이야기책 5권</b>받침 없음 → 겹모음 → 받침 → 둘 다 → 자주 쓰는 글자</span></a>
+   </div>
+  </div>
+  <div class="art" id="coverArt"></div>
+ </div>
+</section>
+
+<section class="sheet ready" id="ready">
+ <span class="no">준비</span>
+ <header class="sh"><div class="tile">ㄱ</div><div><h2>자음과 모음</h2><p>먼저 글자를 만드는 조각을 알아요</p></div></header>
+ <div id="readyBody"></div>
+ <p class="tip"><b>쓰는 순서</b>위에서 아래로, 왼쪽에서 오른쪽으로 써요. 진한 글자는 읽고, 회색 글자는 위에 따라 쓰고, 빈칸은 혼자 써요.</p>
+</section>
+
+<div id="s1"></div>
+<div id="s2"></div>
+<div id="s3"></div>
+
+<div id="book"></div>
+
+<section class="sheet guide" id="guide">
+ <span class="no">부모님께</span>
+ <h2 style="font-size:clamp(30px,5vw,44px)">이렇게 써 주세요</h2>
+ <h3>하루 한 장, 10분</h3>
+ <ul>
+  <li>준비 → 1단계(자음별 14장) → 2단계(받침별 14장) 순서로 하루 한 장씩 해요. 다 못 해도 괜찮아요.</li>
+  <li>한 장은 <b>읽기 → 따라 쓰기 → 혼자 쓰기 → 낱말</b> 순서예요. 쓰기를 힘들어하면 읽기만 하고 넘어가도 돼요.</li>
+  <li>2단계 장마다 아래쪽 '소리 팁'을 먼저 읽어 주세요. 받침마다 읽는 소리가 조금씩 달라요.</li>
+ </ul>
+ <h3>이야기책 5권은 차례대로</h3>
+ <ul>
+  <li><b>1권 《아기 오리 두두》</b>: 받침, 쌍자음(ㄲ·ㄸ 등), 어려운 모음이 하나도 없어요. 1단계 절반쯤부터 읽어요.</li>
+  <li><b>2권 《두두와 무지개》</b>: 받침 없이 새 모음 ㅐ ㅔ ㅘ ㅟ만 더했어요.</li>
+  <li><b>3권 《달 보러 가요》</b>: 기본 모음에 받침 ㄱ ㄴ ㄹ ㅁ ㅇ만 더했어요. 2단계에서 이 받침을 배운 뒤 읽어요.</li>
+  <li><b>4권 《두두 생일 잔치》</b>: 2권과 3권을 합치고 ㅝ ㅚ, 받침 ㅅ을 조금 더했어요.</li>
+  <li><b>5권 《두두의 선물 상자》</b>: 3단계 ‘자주 쓰는 글자’ 카드의 낱말(상자, 장갑, 안경, 인형, 의자, 밥, 국…)로 썼어요. 카드를 먼저 익힌 뒤 읽어요.</li>
+  <li>‘물이 → [무리]’처럼 쓴 것과 소리가 달라지는 낱말은 넣지 않았어요. 쓴 대로 읽으면 맞아요.</li>
+  <li>표지의 ‘먼저 읽어 봐요’ 낱말을 미리 읽고 시작하세요. ‘새 글자 색칠하기’를 누르면 새로 나온 글자가 빨갛게 보여요.</li>
+  <li>“두두야, 어디 가?”처럼 되풀이되는 말은 아이가 읽게 해 주세요.</li>
+ </ul>
+ <h3>3단계 글자는 이렇게 골랐어요</h3>
+ <p style="margin:0">국어 음절 빈도 자료(국립국어원 현대 국어 사용 빈도 조사 등)에서 많이 나오는 받침·겹모음 글자 가운데, 다섯 살이 아는 낱말로 그림을 그릴 수 있는 글자를 골랐어요. ‘는 · 을 · 를 · 의 · 에 · 들 · 있 · 한’은 빈도 최상위권이라 책을 읽으려면 꼭 필요해요. ‘집 · 밥 · 물 · 산’ 같은 글자는 순위보다는 아이가 날마다 쓰는 말이라 넣었어요.</p>
+ <h3>받침 소리는 일곱 가지</h3>
+ <p style="margin:0">받침은 14개지만 끝소리는 7가지로 나요. 2단계를 마친 뒤 한 번 정리해 주세요.</p>
+ <div class="snd" id="snd"></div>
+ <h3>인쇄할 때</h3>
+ <ul>
+  <li>파일을 크롬에서 열고 Ctrl+P → 용지 A4, '배경 그래픽' 켜기. 한 장씩 따로 나와요.</li>
+ </ul>
+</section>
+</main>
+
+<script>
+{
+const CHO=[0,2,3,5,6,7,9,11,12,14,15,16,17,18];
+const JA=[..."ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ"];
+const NAMES=["기역","니은","디귿","리을","미음","비읍","시옷","이응","지읒","치읓","키읔","티읕","피읖","히읗"];
+const MO=[..."ㅏㅑㅓㅕㅗㅛㅜㅠㅡㅣ"];
+const JUNG=[0,2,4,6,8,12,13,17,18,20];
+const JONG=[1,4,7,8,16,17,19,21,22,23,24,25,26,27];
+const syl=(c,v,j=0)=>String.fromCharCode(0xAC00+(c*21+v)*28+j);
+
+const W1=[["가지","고기","구두","거미"],["나비","나무","누나","너구리"],["다리","두부","도토리","두더지"],["오리","우리","나라","라디오"],["모자","머리","미소","무"],["바다","버스","비누","바나나"],["사자","소","수저","시소"],["아기","오이","우유","여우"],["자두","지도","주사","바지"],["치마","기차","고추","차"],["코","키","쿠키","스키"],["타조","토마토","기타","투구"],["포도","피자","파도","피아노"],["하마","호수","허리","하나"]];
+const W2=[["수박","호박","학교","약"],["눈","손","우산","기린"],["닫다","걷다","믿다","듣다"],["달","물","발","하늘"],["곰","밤","엄마","사람"],["밥","입","집","아홉"],["옷","빗","붓","버섯"],["공","가방","고양이","사랑"],["낮","찾다","늦다","맞다"],["빛","숯","윷"],["부엌","키읔"],["밭","솥","팥","같다"],["잎","앞","숲","늪"],["좋다","놓다","넣다","히읗"]];
+const TIP=["받침 ㄱ은 [ㄱ] 소리. 혀 뒤쪽으로 목을 막듯 소리를 멈춰요.","받침 ㄴ은 [ㄴ] 소리. 혀끝을 윗잇몸에 대고 코로 “은” 하고 끝내요.","받침 ㄷ은 [ㄷ] 소리. 혀끝을 윗잇몸에 붙이며 소리를 멈춰요.","받침 ㄹ은 [ㄹ] 소리. 혀끝을 입천장에 살짝 대고 “을” 하고 끝내요.","받침 ㅁ은 [ㅁ] 소리. 입술을 닫고 코로 “음” 하고 끝내요.","받침 ㅂ은 [ㅂ] 소리. 입술을 꼭 닫으며 소리를 멈춰요.","받침 ㅅ은 [ㄷ] 소리로 읽어요. 옷 → [옫], 빗 → [빋]. 뒤에 모음이 오면 제 소리가 나요: 옷이 → [오시].","받침 ㅇ은 [ㅇ] 소리. 코로 “응” 하고 끝내요. 맨 앞의 ㅇ은 소리가 없고, 받침 ㅇ만 소리가 나요.","받침 ㅈ은 [ㄷ] 소리로 읽어요. 낮 → [낟]. 뒤에 모음이 오면 제 소리: 낮에 → [나제].","받침 ㅊ은 [ㄷ] 소리로 읽어요. 빛 → [빋], 숯 → [숟].","받침 ㅋ은 [ㄱ] 소리로 읽어요. 부엌 → [부억].","받침 ㅌ은 [ㄷ] 소리로 읽어요. 밭 → [받], 솥 → [솓].","받침 ㅍ은 [ㅂ] 소리로 읽어요. 잎 → [입], 숲 → [숩].","받침 ㅎ은 뒤 글자를 세게 만들어요. 좋다 → [조타], 놓다 → [노타]. 글자 하나만 있을 땐 [ㄷ]처럼 읽어요."];
+
+const row=(a,k)=>`<div class="row" style="--n:${a.length}">${a.map(c=>`<span class="b ${k}">${c}</span>`).join("")}</div>`;
+const blank=n=>row(Array(n).fill(""),"e");
+const word=w=>{const a=[...w];return `<div class="wd"><b>${w}</b><div class="wb">${a.map(c=>`<span class="b t">${c}</span>`).join("")}${a.map((c,i)=>`<span class="b${i?"":" gap1"}"></span>`).join("")}</div></div>`};
+const lab=(t,s)=>`<div class="lab">${t}${s?`<small>${s}</small>`:""}</div>`;
+const chunk=(a,n)=>a.reduce((r,x,i)=>(i%n?r[r.length-1].push(x):r.push([x]),r),[]);
+
+/* 준비 */
+const ja2=chunk(JA,7), nm2=chunk(NAMES,7);
+document.getElementById("readyBody").innerHTML=
+ lab("자음 14개","읽어요")+ja2.map((r,i)=>row(r,"m")+`<div class="names">${nm2[i].map(n=>`<span class="n">${n}</span>`).join("")}</div>`).join("")+
+ lab("자음 따라 쓰기")+ja2.map(r=>row(r,"t")).join("")+
+ lab("모음 10개","읽어요 · 따라 써요 · 혼자 써요")+row(MO,"m")+row(MO,"t")+blank(10);
+
+/* 1단계 */
+let h=`<section class="sheet s1"><span class="no">1단계</span><header class="sh"><div class="tile">가</div><div><h2>받침 없는 글자</h2><p>자음 14개 × 모음 10개 = 140자</p></div></header>
+<div class="scroll"><table class="chart"><thead><tr><th></th>${MO.map(m=>`<th>${m}</th>`).join("")}</tr></thead><tbody>${CHO.map((c,i)=>`<tr><th>${JA[i]}</th>${JUNG.map(v=>`<td>${syl(c,v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+<p class="tip"><b>놀이</b>표를 가로로 노래처럼 읽어요. “가 갸 거 겨 고 교 구 규 그 기!”</p></section>`;
+CHO.forEach((c,i)=>{
+ const L=JUNG.map(v=>syl(c,v));
+ h+=`<section class="sheet s1" id="s1-${i+1}"><span class="no">1단계 · ${i+1} / 14</span>
+ <header class="sh"><div class="tile">${JA[i]}</div><div><h2>${JA[i]} ${NAMES[i]}</h2><p>${L.join(" ")}</p></div></header>
+ ${lab(`자음 ${JA[i]} 써 보기`)}${row([...Array(7).fill(JA[i]),"","",""],"t").replace('class="b t"','class="b m"')}
+ ${lab("소리 내어 읽어요")}${row(L,"m")}
+ ${lab("회색 글자 위에 따라 써요")}${row(L,"t")}${row(L,"t")}
+ ${lab("혼자 써 봐요")}${blank(10)}
+ ${lab("낱말 따라 쓰기","회색 글자를 따라 쓰고, 옆 칸에 혼자 써요")}<div class="words">${W1[i].map(word).join("")}</div></section>`;
+});
+document.getElementById("s1").innerHTML=h;
+
+/* 2단계 */
+h=`<section class="sheet s2"><span class="no">2단계</span><header class="sh"><div class="tile">각</div><div><h2>받침 하나씩</h2><p>가 나 다 … 하 아래에 받침 ㄱ부터 ㅎ까지</p></div></header>
+<div class="scroll"><table class="chart"><thead><tr><th>받침</th>${CHO.map(c=>`<th>${syl(c,0)}</th>`).join("")}</tr></thead><tbody>${JONG.map((j,i)=>`<tr><th>${JA[i]}</th>${CHO.map(c=>`<td>${syl(c,0,j)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+<p class="tip"><b>놀이</b>한 줄씩 읽어요. “각 낙 닥 락 막 박 삭 악 작 착 칵 탁 팍 학!”</p></section>`;
+JONG.forEach((j,i)=>{
+ const L=CHO.map(c=>syl(c,0,j)), R=chunk(L,7);
+ const X=[0,4,8,13,18,20].map(v=>syl(CHO[i],v,j));
+ h+=`<section class="sheet s2" id="s2-${i+1}"><span class="no">2단계 · ${i+1} / 14</span>
+ <header class="sh"><div class="tile">${JA[i]}</div><div><h2>받침 ${JA[i]}</h2><p>가 + ${JA[i]} → ${L[0]} &nbsp;·&nbsp; ${L.join(" ")}</p></div></header>
+ ${lab("소리 내어 읽어요")}${R.map(r=>row(r,"m")).join("")}
+ ${lab("회색 글자 위에 따라 써요")}${R.map(r=>row(r,"t")).join("")}
+ ${lab("다른 모음도 해 봐요","읽고 따라 써요")}${row(X,"m")}${row(X,"t")}
+ ${lab("낱말 따라 쓰기")}<div class="words">${W2[i].map(word).join("")}</div>
+ <p class="tip"><b>소리 팁</b>${TIP[i]}</p></section>`;
+});
+document.getElementById("s2").innerHTML=h;
+
+/* 그림 */
+const use=(id,x,y,s,f)=>{const h=id==="tree"?s*1.2:s;return `<use href="#${id}" x="${x}" y="${y}" width="${s}" height="${h}"${f?` transform="translate(${2*x+s} 0) scale(-1 1)"`:""}/>`};
+const star=(x,y,r,c)=>`<path d="${[...Array(10)].map((_,i)=>{const a=Math.PI/5*i-Math.PI/2,q=i%2?r*.45:r;return (i?"L":"M")+(x+q*Math.cos(a)).toFixed(1)+" "+(y+q*Math.sin(a)).toFixed(1)}).join("")}Z" fill="${c}"/>`;
+const scene=(o,label)=>{
+ const sk=o.sky||"day",night=sk==="night";
+ let g=`<rect width="400" height="240" fill="url(#${{day:"gDay",eve:"gEve",rain:"gRain",night:"gNight"}[sk]})"/>`;
+ if(sk==="day"){const [sx,sy]=o.sun||[345,45];g+=`<circle cx="${sx}" cy="${sy}" r="34" fill="#ffd23f" opacity=".25"/><circle cx="${sx}" cy="${sy}" r="24" fill="#ffd23f"/>`}
+ if(sk==="eve")g+=`<circle cx="320" cy="150" r="34" fill="#ffd23f"/>`;
+ if(night){const [mx,my,mr]=o.moon||[320,55,28];g+=[[40,30],[95,62],[150,24],[215,48],[255,18],[60,100],[175,88],[380,110],[125,120],[300,120]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.8" fill="#fff"/>`).join("")+`<circle cx="${mx}" cy="${my}" r="${mr+14}" fill="#fff6c2" opacity=".18"/><circle cx="${mx}" cy="${my}" r="${mr}" fill="#fff3b0"/><circle cx="${mx-mr*.3}" cy="${my-mr*.2}" r="${mr*.18}" fill="#f2e08a"/><circle cx="${mx+mr*.35}" cy="${my+mr*.3}" r="${mr*.12}" fill="#f2e08a"/>`}
+ if(sk==="day"||sk==="eve")g+=`<use href="#cloud" x="30" y="18" width="90" height="45" color="#fff" opacity=".9"/><use href="#cloud" x="190" y="34" width="70" height="35" color="#fff" opacity=".8"/>`;
+ if(sk==="rain")g+=`<use href="#cloud" x="-20" y="-6" width="180" height="90" color="#7b889b"/><use href="#cloud" x="150" y="-14" width="160" height="80" color="#8995a7"/><use href="#cloud" x="280" y="-4" width="150" height="75" color="#7b889b"/>`;
+ if(o.rainbow)g+=`<g opacity="${o.rainbow}" fill="none" stroke-width="9">${["#ff5a4e","#ff9f1c","#ffd23f","#5cc85c","#3f93f0","#7a5cd6"].map((c,i)=>{const r=170-i*9;return `<path d="M${200-r} 190A${r} ${r} 0 0 1 ${200+r} 190" stroke="${c}"/>`}).join("")}</g>`;
+ const G1=night?"#3d6e3a":"#a8d870",G2=night?"#2e5a2b":"#86c253";
+ if(o.g==="grass")g+=`<path d="M0 178Q100 154 200 172T400 164V240H0Z" fill="${G1}"/><path d="M0 200Q120 186 240 200T400 196V240H0Z" fill="${G2}"/>`;
+ else if(o.g==="hill")g+=`<path d="M0 240V170Q200 70 400 170V240Z" fill="${G1}"/><path d="M0 240V214Q200 176 400 214V240Z" fill="${G2}"/>`;
+ else g+=`<path d="M0 148H400V240H0Z" fill="url(#gSea)"/><path d="M0 150q25-9 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/><path d="M0 172q20-7 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".5"/><path d="M0 204Q100 192 200 202T400 198V240H0Z" fill="#f4d9a0"/>`;
+ if(o.garland){g+=`<path d="M10 22Q200 92 390 22" stroke="#8a8aa0" stroke-width="1.5" fill="none"/>`;for(let i=1;i<10;i++){const t=i/10,x=(1-t)**2*10+2*(1-t)*t*200+t*t*390,y=(1-t)**2*22+2*(1-t)*t*92+t*t*22;g+=star(x,y+6,9,["#ffd23f","#ff6b5a","#3f93f0"][i%3])}}
+ if(o.balloons)g+=[[38,52,"#ff6b5a"],[72,34,"#3f93f0"],[352,46,"#ffd23f"]].map(([x,y,c])=>`<path d="M${x} ${y+18}q-6 30 4 62" stroke="#8a8aa0" stroke-width="1.5" fill="none"/><ellipse cx="${x}" cy="${y}" rx="15" ry="19" fill="${c}"/><ellipse cx="${x-5}" cy="${y-7}" rx="4" ry="6" fill="#fff" opacity=".4"/>`).join("");
+ if(o.thread)g+=`<path d="M${o.thread[0]} 0V${o.thread[1]}" stroke="${night?"#cfd3ea":"#7a7a90"}" stroke-width="1.5"/>`;
+ g+=o.it.map(a=>use(...a)).join("");
+ if(o.rain)for(let i=0;i<42;i++)g+=`<path d="M${(i*37+11)%400} ${60+(i*53)%170}l-6 14" stroke="#eef4ff" stroke-width="2" stroke-linecap="round" opacity=".85"/>`;
+ if(o.txt)g+=o.txt.map(([t,x,y,s,c])=>`<text x="${x}" y="${y}" font-family="Jua,sans-serif" font-size="${s}" fill="${c||"#1d1b16"}">${t}</text>`).join("");
+ return `<svg viewBox="0 0 400 240" role="img" aria-label="${label}">${g}</svg>`;
+};
+document.getElementById("coverArt").innerHTML=`<svg viewBox="0 0 400 400" role="img" aria-label="한글 글자 사이의 아기 오리"><rect width="400" height="400" rx="28" fill="#fff5cc"/><circle cx="200" cy="215" r="150" fill="#ffe27a"/>${["가","나","다","각","낙","닥"].map((c,i)=>`<text x="${[70,300,330,60,180,250][i]}" y="${[90,80,200,230,70,330][i]}" font-family="Jua" font-size="${[64,56,48,50,44,46][i]}" fill="${i<3?"#e0a800":"#2f7fe0"}">${c}</text>`).join("")}${use("duck",95,120,230)}</svg>`;
+
+/* 이야기책 4권: [그림, 글, 그림 설명] */
+const FIVE=[["hippo",262,70,130],["raccoon",172,98,100],["spider",100,124,78],["duck",8,104,100]];
+const BOOKS=[
+ {id:"book1",tile:"가",title:"아기 오리 두두",sub:"받침 없음 · 기본 모음만",nv:[],nj:[],v:[],j:[],pre:[],
+  cover:{g:"sea",it:[["duck",130,80,140]]},
+  pages:[
+  [{g:"grass",it:[["duck",135,72,130]]},["아기 오리 두두.","두두가 바다로 가요."],"걸어가는 아기 오리"],
+  [{g:"grass",thread:[280,68],it:[["spider",230,40,100],["duck",55,92,110]]},["거미가 보아요.","“두두야, 어디 가?”","“바다로 가!”","“나도 가!”"],"거미줄에 매달린 거미와 오리"],
+  [{g:"grass",it:[["raccoon",215,78,125],["duck",55,92,110]]},["너구리가 보아요.","“두두야, 어디 가?”","“바다로 가!”","“나도 가!”"],"너구리와 오리"],
+  [{g:"grass",it:[["hippo",195,62,160],["duck",45,92,110]]},["하마가 보아요.","“두두야, 어디 가?”","“바다로 가!”","“나도 가!”"],"하마와 오리"],
+  [{g:"grass",it:FIVE},["우리 모두 바다로 가요.","두두, 거미, 너구리, 하마."],"함께 걷는 네 친구"],
+  [{g:"sea",it:[["duck",145,96,115]]},["“우아! 바다다!”","파도가 오고, 파도가 가요.","두두도 오고, 두두도 가요."],"바닷가의 오리"],
+  [{g:"sea",it:[["hippo",35,88,130],["raccoon",205,112,98],["spider",305,138,78]]},["하마가 바다로 푸우!","너구리도 바다로 우다다!","거미가 호호, 하하!"],"바다에서 노는 친구들"],
+  [{sky:"eve",g:"sea",it:[["hippo",262,92,118],["raccoon",180,112,92],["spider",112,134,70],["duck",22,116,90]]},["하루가 다 가요.","“바다야, 바이바이!”","“다시 보자!”"],"노을 지는 바닷가의 네 친구"]]},
+ {id:"book2",tile:"개",title:"두두와 무지개",sub:"받침 없음 · 겹모음 조금",nv:["ㅐ","ㅔ","ㅘ","ㅟ"],nj:[],v:[1,5,9,16],j:[],pre:["비가 와요","노래해요","개구리","해","나무 뒤","아래에서","무지개"],
+  cover:{rainbow:1,g:"grass",it:[["frog",230,100,100],["duck",70,88,115]]},
+  pages:[
+  [{sky:"rain",rain:1,g:"grass",it:[["duck",140,80,120]]},["비가 와요.","주루루, 주루루."],"비 오는 날의 오리"],
+  [{sky:"rain",rain:1,g:"grass",it:[["duck",140,80,120]],txt:[["♪",270,80,34,"#fff"],["♫",305,118,28,"#fff"],["♪",105,70,26,"#fff"]]},["두두가 비 아래에서 노래해요.","“라라라, 라라라!”"],"비를 맞으며 노래하는 오리"],
+  [{sky:"rain",rain:1,g:"grass",it:[["frog",225,95,105],["duck",50,90,110]],txt:[["♪",185,80,30,"#fff"]]},["개구리가 와요.","“나도! 나도 노래해요!”","두두와 개구리가 노래해요."],"함께 노래하는 오리와 개구리"],
+  [{sun:[150,74],g:"grass",it:[["tree",40,60,115],["duck",235,90,112]]},["비가 그쳐요.","해가 나무 뒤에서 나와요."],"나무 뒤에서 나오는 해"],
+  [{rainbow:1,g:"grass",it:[["frog",235,100,100],["duck",70,88,115]]},["“우와! 저기 무지개!”","무지개가 아주 커요."],"무지개를 보는 오리와 개구리"],
+  [{rainbow:.8,g:"grass",it:[["duck",150,85,115]],txt:[["거미야!",20,70,22,"#1d1b16"],["너구리야!",270,60,22,"#1d1b16"],["하마야!",290,110,22,"#1d1b16"]]},["두두가 소리쳐요.","“거미야! 너구리야! 하마야!”","“모두 와!”"],"친구들을 부르는 오리"],
+  [{rainbow:1,g:"grass",it:[["hippo",268,72,128],["raccoon",190,100,95],["frog",128,118,72],["spider",70,132,60],["duck",0,108,92]]},["모두 무지개 아래에 모여요.","하하 호호, 다 노래해요."],"무지개 아래 모인 다섯 친구"],
+  [{rainbow:.3,g:"grass",it:[["duck",145,85,120]]},["무지개가 사라져요.","“무지개야, 다시 와!”"],"희미해지는 무지개와 오리"]]},
+ {id:"book3",tile:"달",title:"달 보러 가요",sub:"기본 모음 · 받침 조금",nv:[],nj:["ㄱ","ㄴ","ㄹ","ㅁ","ㅇ"],v:[],j:[1,4,8,16,21],pre:["밤","잠","안","큰","달","줄","슝","언덕","길","영차","동그란","졸려요"],
+  cover:{sky:"night",g:"grass",moon:[300,70,40],it:[["duck",90,80,125]]},
+  pages:[
+  [{sky:"night",g:"grass",it:[["duck",140,85,115]]},["밤.","두두는 잠 안 자요.","“저기 큰 달!”","두두가 달 보러 가요."],"달밤에 깨어 있는 오리"],
+  [{sky:"night",g:"grass",it:[["raccoon",215,80,120],["duck",55,92,110]]},["너구리가 보아요.","“두두야, 어디 가?”","“달 보러 가!”","“나도 가!”"],"밤에 만난 너구리와 오리"],
+  [{sky:"night",g:"grass",it:[["hippo",195,62,160],["duck",45,92,110]],txt:[["쿵",130,70,30,"#fff"]]},["하마가 보아요.","“나도 가!”","하마도 가요. 쿵쿵쿵!"],"쿵쿵 걷는 하마"],
+  [{sky:"night",g:"grass",thread:[280,68],it:[["spider",230,40,100],["duck",55,92,110]]},["거미도 줄 타고 슝!","“나도 가!”"],"줄을 타고 내려오는 거미"],
+  [{sky:"night",g:"hill",moon:[340,45,24],it:[["duck",40,64,80],["spider",115,69,60],["raccoon",170,40,85],["hippo",255,31,110]]},["모두 언덕 길로 가요.","영차, 영차!"],"언덕을 오르는 네 친구"],
+  [{sky:"night",g:"grass",moon:[200,62,44],it:[["hippo",270,80,120],["raccoon",182,96,95],["spider",112,122,70],["duck",28,100,86]]},["“우아, 동그란 달!”","모두 나란히 달 구경."],"큰 달을 보는 네 친구"],
+  [{sky:"night",g:"grass",it:[["hippo",50,62,160],["raccoon",235,85,120]],txt:[["z",210,70,26,"#fff"],["Z",345,70,30,"#fff"]]},["하마가 하암!","너구리도 하암!","모두 졸려요."],"하품하는 하마와 너구리"],
+  [{sky:"night",g:"grass",it:[["duck",140,90,115]],txt:[["z",262,92,24,"#fff"],["z",282,72,30,"#fff"],["Z",308,46,38,"#fff"]]},["“안녕, 달!”","두두는 콜콜 자요."],"잠든 오리"]]},
+ {id:"book4",tile:"생",title:"두두 생일 잔치",sub:"겹모음 + 받침 조금",nv:["ㅐ","ㅔ","ㅘ","ㅟ","ㅝ","ㅚ"],nj:["ㄱ","ㄴ","ㄹ","ㅁ","ㅇ","ㅅ"],v:[1,5,9,11,14,16],j:[1,4,8,16,19,21],pre:["오늘","생일","친구","선물","동그란 공","케이크","별 모양 장식","다섯 살","고마워","최고"],
+  cover:{g:"grass",balloons:1,it:[["cake",215,92,110],["duck",80,82,120]]},
+  pages:[
+  [{g:"grass",balloons:1,it:[["duck",140,80,120]]},["오늘 두두 생일!","친구가 모두 와요."],"풍선 사이의 오리"],
+  [{g:"grass",it:[["raccoon",215,80,120],["ball",150,150,44],["duck",40,92,110]]},["너구리가 와요.","“두두야, 생일 선물!”","동그란 공."],"공을 가져온 너구리"],
+  [{g:"grass",it:[["hippo",205,62,160],["cake",130,128,72],["duck",20,92,110]]},["하마가 와요.","하마는 큰 케이크!"],"케이크를 가져온 하마"],
+  [{g:"grass",garland:1,it:[["spider",220,100,100],["duck",50,92,110]]},["거미가 와요.","거미는 줄로 별 모양 장식!"],"별 장식을 단 거미"],
+  [{g:"grass",it:[["frog",215,95,105],["duck",50,92,110]],txt:[["♪",200,80,30],["♫",330,90,28]]},["개구리도 와요.","개구리가 생일 노래 불러요.","“라라라, 라라라!”"],"노래하는 개구리"],
+  [{g:"grass",it:[["cake",195,86,125],["duck",55,90,115]],txt:[["후우~",150,80,24]]},["케이크 위에 초 다섯 개.","두두가 후우!"],"촛불을 부는 오리"],
+  [{g:"grass",balloons:1,garland:1,it:[["hippo",268,72,128],["raccoon",190,100,95],["frog",128,118,72],["spider",70,132,60],["duck",0,108,92]]},["“두두, 다섯 살!”","“와, 고마워!”"],"생일을 축하하는 친구들"],
+  [{g:"grass",balloons:1,it:[["hippo",272,80,120],["raccoon",190,104,90],["cake",130,142,62],["frog",80,120,68],["duck",0,108,88]]},["모두 케이크 냠냠.","두두는 기분 최고!"],"케이크를 나눠 먹는 친구들"]]},
+ {id:"book5",tile:"상",title:"두두의 선물 상자",sub:"자주 쓰는 글자로",nv:["ㅢ"],nj:["ㅂ"],v:[1,5,9,11,14,16,19],j:[1,4,8,16,17,21],pre:["두두의","상자","장갑","안경","인형","동그란 공","데굴데굴","의자","열려요"],
+  cover:{g:"grass",it:[["house",250,40,130],["box",130,112,90],["duck",30,92,105]]},
+  pages:[
+  [{g:"grass",it:[["house",210,30,150],["box",120,118,80]]},["해가 나와요.","두두 집 문 아래","큰 상자가 하나."],"집 앞의 큰 상자"],
+  [{g:"grass",it:[["box",220,90,110],["duck",50,92,110]],txt:[["?",190,80,40]]},["“이게 뭐지?”","두두가 상자를 쿡쿡.","상자가 휙 열려요!"],"상자를 콕콕 찌르는 오리"],
+  [{g:"grass",it:[["box",150,118,90],["glove",50,60,70],["glasses",165,30,70],["doll",280,60,80]]},["“와! 장갑, 안경, 인형!”"],"상자에서 나온 장갑, 안경, 인형"],
+  [{g:"grass",it:[["dog",30,88,105],["bird",165,92,90],["crab",280,100,95]]},["개가 와요.","새가 와요.","게도 와요.","“두두야, 뭐 해?”"],"찾아온 개, 새, 게"],
+  [{g:"grass",it:[["dog",20,88,100],["glove",95,130,48],["bird",150,90,90],["glasses",225,110,48],["crab",272,96,90],["doll",345,110,52]]},["개는 장갑,","새는 안경,","게는 인형.","“두두야, 고마워!”"],"선물을 하나씩 받은 친구들"],
+  [{g:"grass",it:[["box",40,108,90],["ball",200,140,60],["duck",270,90,105]]},["상자 아래에","동그란 공 하나!","두두가 공을 차요."],"상자 아래의 공"],
+  [{g:"hill",it:[["ball",250,120,46],["duck",60,58,80],["dog",140,52,80]]},["공이 데굴데굴","산 아래로 가요.","“모두 가자, 와다다!”"],"언덕을 굴러가는 공"],
+  [{sky:"eve",g:"grass",it:[["dog",20,100,90],["rice",110,130,60],["duck",170,96,95],["soup",265,132,58],["bird",320,100,76]]},["해가 져요.","모두 두두 집 의자 위.","냠냠 밥, 냠냠 국.","“오늘 최고!”"],"밥과 국을 먹는 친구들"]]}
+];
+
+
+/* 3단계: 자주 쓰는 글자 그림 */
+const IC={
+ chair:`<ellipse cx="50" cy="94" rx="30" ry="4" fill="#000" opacity=".12"/><rect x="28" y="14" width="44" height="38" rx="8" fill="#e08a45"/><rect x="34" y="20" width="32" height="26" rx="5" fill="#f0a868"/><rect x="20" y="50" width="60" height="12" rx="4" fill="#c46f2f"/><path d="M28 62v28M72 62v28" stroke="#9b5421" stroke-width="7" stroke-linecap="round"/>`,
+ sun:`<g stroke="#ffb020" stroke-width="6" stroke-linecap="round">${[...Array(8)].map((_,i)=>{const a=i*Math.PI/4;return `<path d="M${50+32*Math.cos(a)} ${50+32*Math.sin(a)}L${50+44*Math.cos(a)} ${50+44*Math.sin(a)}"/>`}).join("")}</g><circle cx="50" cy="50" r="24" fill="#ffd23f"/><circle cx="42" cy="47" r="2.5" fill="#6b4a00"/><circle cx="58" cy="47" r="2.5" fill="#6b4a00"/><path d="M42 57q8 6 16 0" stroke="#6b4a00" stroke-width="2.5" fill="none" stroke-linecap="round"/>`,
+ dog:`<ellipse cx="50" cy="94" rx="28" ry="4" fill="#000" opacity=".12"/><ellipse cx="50" cy="80" rx="22" ry="13" fill="#c98b4f"/><path d="M22 26q-12 18 0 36 8-4 8-16ZM78 26q12 18 0 36-8-4-8-16Z" fill="#8a5a2b"/><circle cx="50" cy="46" r="27" fill="#dda469"/><ellipse cx="50" cy="58" rx="14" ry="10" fill="#f4dcbc"/><circle cx="40" cy="42" r="3.5" fill="#222"/><circle cx="60" cy="42" r="3.5" fill="#222"/><ellipse cx="50" cy="53" rx="5" ry="3.6" fill="#222"/><path d="M50 57v4M44 62q6 4 12 0" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M50 64q0 8 5 8 4 0 4-6" fill="#ff7a8a"/>`,
+ bird:`<ellipse cx="48" cy="92" rx="22" ry="4" fill="#000" opacity=".12"/><path d="M40 82v8M52 82v8" stroke="#ff8c1a" stroke-width="3" stroke-linecap="round"/><path d="M16 60 4 50l16 2Z" fill="#2f6fc0"/><ellipse cx="46" cy="62" rx="28" ry="22" fill="#4a90e2"/><ellipse cx="50" cy="70" rx="16" ry="12" fill="#bfe0ff"/><ellipse cx="38" cy="58" rx="13" ry="9" fill="#2f6fc0" transform="rotate(-20 38 58)"/><circle cx="64" cy="38" r="16" fill="#4a90e2"/><path d="M78 36l14 5-14 5Z" fill="#ffb020"/><circle cx="68" cy="35" r="3" fill="#222"/>`,
+ crab:`<ellipse cx="50" cy="92" rx="32" ry="4" fill="#000" opacity=".12"/><g stroke="#d2382a" stroke-width="5" stroke-linecap="round" fill="none"><path d="M26 66 12 78M28 72 18 88M74 66l14 12M72 72l10 16M30 52 18 36M70 52l12-16"/></g><path d="M8 26q6-14 18-6l-6 8 8 6q-12 8-20-8Z" fill="#ff5a4a"/><path d="M92 26q-6-14-18-6l6 8-8 6q12 8 20-8Z" fill="#ff5a4a"/><ellipse cx="50" cy="62" rx="30" ry="20" fill="#ff5a4a"/><ellipse cx="44" cy="56" rx="10" ry="5" fill="#fff" opacity=".25"/><path d="M40 44v-10M60 44v-10" stroke="#d2382a" stroke-width="3"/><circle cx="40" cy="32" r="5" fill="#fff"/><circle cx="60" cy="32" r="5" fill="#fff"/><circle cx="40" cy="32" r="2.4" fill="#222"/><circle cx="60" cy="32" r="2.4" fill="#222"/><path d="M42 68q8 5 16 0" stroke="#8a1f15" stroke-width="2.5" fill="none" stroke-linecap="round"/>`,
+ boat:`<path d="M6 82q44 10 88 0" stroke="#3f93f0" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M14 64h72l-10 18H24Z" fill="#e2402f"/><path d="M14 64h72l-3 6H17Z" fill="#ff7a6a"/><path d="M50 14v50" stroke="#8b5a33" stroke-width="4"/><path d="M53 16q26 22 22 44H53Z" fill="#fff" stroke="#d6dbe4" stroke-width="2"/><path d="M47 24q-18 18-16 36h16Z" fill="#ffd23f"/>`,
+ notes:`<g fill="#7a5cd6"><ellipse cx="28" cy="74" rx="12" ry="9" transform="rotate(-20 28 74)"/><ellipse cx="70" cy="64" rx="12" ry="9" transform="rotate(-20 70 64)"/><rect x="36" y="20" width="6" height="54"/><rect x="78" y="10" width="6" height="54"/><path d="M36 20 84 10v14L36 34Z"/></g>`,
+ clock:`<circle cx="50" cy="52" r="38" fill="#3f93f0"/><circle cx="50" cy="52" r="30" fill="#fff"/>${[...Array(12)].map((_,i)=>{const a=i*Math.PI/6;return `<circle cx="${50+25*Math.cos(a)}" cy="${52+25*Math.sin(a)}" r="${i%3?1.5:2.8}" fill="#1d1b16"/>`}).join("")}<path d="M50 52V32M50 52l14 8" stroke="#1d1b16" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="52" r="3.5" fill="#e2402f"/>`,
+ scissors:`<path d="M44 56 80 14M56 56 20 14" stroke="#b6bec9" stroke-width="7" stroke-linecap="round"/><path d="M44 56 80 14" stroke="#e6eaf0" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="52" r="4" fill="#5d6371"/><circle cx="32" cy="76" r="14" fill="none" stroke="#e2402f" stroke-width="7"/><circle cx="68" cy="76" r="14" fill="none" stroke="#e2402f" stroke-width="7"/>`,
+ apple:`<ellipse cx="50" cy="93" rx="26" ry="4" fill="#000" opacity=".12"/><path d="M50 30q-6-14 2-22" stroke="#7a4a1f" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M54 20q16-12 26 0-14 8-26 0Z" fill="#5cb83a"/><path d="M50 32q-20-12-34 4-12 18 0 38 12 20 34 14 22 6 34-14 12-20 0-38-14-16-34-4Z" fill="#e2402f"/><ellipse cx="32" cy="48" rx="6" ry="10" fill="#fff" opacity=".35" transform="rotate(20 32 48)"/>`,
+ pot:`<path d="M50 56V30" stroke="#4f9a33" stroke-width="4"/><path d="M50 46q-16-4-18-16 14 0 18 16ZM50 40q14-2 18-12-14-2-18 12Z" fill="#5cb83a"/>${[0,72,144,216,288].map(a=>`<ellipse cx="50" cy="12" rx="6" ry="9" fill="#ff7a96" transform="rotate(${a} 50 22)"/>`).join("")}<circle cx="50" cy="22" r="6" fill="#ffd23f"/><path d="M26 56h48l-6 36H32Z" fill="#d9773a"/><rect x="22" y="54" width="56" height="10" rx="3" fill="#ec8c4c"/>`,
+ doll:`<ellipse cx="50" cy="94" rx="24" ry="4" fill="#000" opacity=".12"/><path d="M50 50 22 90h56Z" fill="#ff7a96"/><path d="M36 70h28" stroke="#fff" stroke-width="3"/><circle cx="50" cy="34" r="20" fill="#ffe0c4"/><path d="M30 34q0-24 20-24t20 24q-6-12-20-12T30 34Z" fill="#6b3d1f"/><path d="M28 30q-8 14 0 26M72 30q8 14 0 26" stroke="#6b3d1f" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="43" cy="35" r="2.6" fill="#222"/><circle cx="57" cy="35" r="2.6" fill="#222"/><path d="M45 43q5 4 10 0" stroke="#d2382a" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="38" cy="41" r="3" fill="#ff9fb0" opacity=".6"/><circle cx="62" cy="41" r="3" fill="#ff9fb0" opacity=".6"/>`,
+ phone:`<rect x="28" y="8" width="44" height="84" rx="9" fill="#2b2f3a"/><rect x="32" y="16" width="36" height="62" rx="3" fill="#8fd0ff"/><circle cx="50" cy="85" r="3.5" fill="#5d6371"/><path d="M40 40q0 14 14 20l5-5-6-5-3 3q-6-3-7-9l3-3-4-6Z" fill="#fff"/>`,
+ box:`<ellipse cx="50" cy="90" rx="38" ry="5" fill="#000" opacity=".12"/><path d="M14 40 50 28l36 12v40L50 92 14 80Z" fill="#d9a066"/><path d="M50 52v40L14 80V40Z" fill="#c48a4e"/><path d="M14 40l36 12 36-12" stroke="#a8713a" stroke-width="2" fill="none"/><path d="M14 40 4 26l36-10 10 12ZM86 40l10-14-36-10-10 12Z" fill="#e8b47a"/><path d="M32 46v40" stroke="#e2402f" stroke-width="6"/>`,
+ glove:`<path d="M30 90V52q-10-6-12-18 0-8 8-6 6 2 8 12V24q0-10 9-10t9 10v-2q0-8 8-8t8 8v38q0 14-8 22v16Z" fill="#3f93f0"/><path d="M30 80h40v12H30Z" fill="#ffd23f"/><path d="M52 24v26" stroke="#2f7fe0" stroke-width="3"/>`,
+ fish:`<path d="M72 50 94 30v40Z" fill="#ff9f1c"/><ellipse cx="46" cy="50" rx="34" ry="22" fill="#ffb84a"/><path d="M40 30q10 20 0 40" stroke="#ff9f1c" stroke-width="3" fill="none"/><circle cx="26" cy="46" r="4.5" fill="#fff"/><circle cx="25" cy="46" r="2.4" fill="#222"/><path d="M14 56q6 2 10-1" stroke="#a0520a" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+ circle:`<circle cx="50" cy="50" r="36" fill="none" stroke="#ff6b5a" stroke-width="10"/><circle cx="50" cy="50" r="18" fill="#ffd23f"/>`,
+ door:`<rect x="24" y="8" width="52" height="86" rx="4" fill="#8b5a33"/><rect x="30" y="14" width="40" height="80" rx="3" fill="#c98b4f"/><rect x="36" y="22" width="28" height="24" rx="2" fill="#b47a40"/><rect x="36" y="54" width="28" height="30" rx="2" fill="#b47a40"/><circle cx="62" cy="52" r="4" fill="#ffd23f"/>`,
+ castle:`<path d="M10 92V40h8v-8h8v8h8v-8h8v8h8V92ZM50 92V30h8v-8h8v8h8v-8h8v8h8V92Z" fill="#b7aee8"/><path d="M50 92V30h8v-8h8v8h8v-8h8v8h8V92Z" fill="#9a90da"/><path d="M38 92V72a12 12 0 0 1 24 0v20Z" fill="#5b5394"/><path d="M73 22V4l14 6-14 6" fill="#ff6b5a" stroke="#5b5394" stroke-width="2"/><rect x="20" y="52" width="8" height="12" rx="4" fill="#5b5394"/><rect x="74" y="44" width="8" height="12" rx="4" fill="#5b5394"/>`,
+ water:`<path d="M50 8Q20 48 20 64a30 30 0 0 0 60 0Q80 48 50 8Z" fill="#3f93f0"/><path d="M36 60q0 14 12 18" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/>`,
+ house:`<rect x="20" y="46" width="60" height="46" fill="#ffe27a"/><path d="M10 50 50 14l40 36Z" fill="#e2402f"/><rect x="42" y="64" width="16" height="28" rx="2" fill="#8b5a33"/><rect x="26" y="58" width="12" height="12" fill="#8fd0ff" stroke="#fff" stroke-width="2"/><rect x="62" y="58" width="12" height="12" fill="#8fd0ff" stroke="#fff" stroke-width="2"/><rect x="66" y="20" width="9" height="18" fill="#8b5a33"/>`,
+ rice:`<path d="M24 50q0-24 26-24t26 24Z" fill="#fff" stroke="#e6e6ef" stroke-width="2"/>${[[38,40],[48,34],[58,42],[44,46],[62,48],[34,47]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="2.5" ry="1.4" fill="#e6e6ef"/>`).join("")}<path d="M14 50h72q-4 34-36 34T14 50Z" fill="#3f93f0"/><path d="M38 84h24l-3 8H41Z" fill="#2f7fe0"/>`,
+ soup:`<path d="M36 34q-8-8 0-16t0-14M50 34q-8-8 0-16t0-14M64 34q-8-8 0-16t0-14" stroke="#b6bec9" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M12 44h76q-4 38-38 38T12 44Z" fill="#ff9f1c"/><ellipse cx="50" cy="44" rx="38" ry="7" fill="#ffd9a0"/><ellipse cx="40" cy="44" rx="6" ry="2.5" fill="#5cb83a"/><ellipse cx="60" cy="45" rx="5" ry="2.2" fill="#fff"/><path d="M38 82h24l-3 8H41Z" fill="#e0860f"/>`,
+ mountain:`<path d="M2 90 36 30l34 60Z" fill="#5fae3e"/><path d="M36 90 66 20l32 70Z" fill="#4f9a33"/><path d="M58 38 66 20l8 18-8-4Z" fill="#fff"/><path d="M29 42 36 30l7 12-7-3Z" fill="#fff"/>`,
+ glasses:`<circle cx="30" cy="54" r="18" fill="#bfe6ff" stroke="#2b2f3a" stroke-width="6"/><circle cx="70" cy="54" r="18" fill="#bfe6ff" stroke="#2b2f3a" stroke-width="6"/><path d="M47 50q3-5 6 0M12 50 4 40M88 50l8-10" stroke="#2b2f3a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M22 46l8-4M62 46l8-4" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`,
+ ducks:`<use href="#duck" x="0" y="34" width="46" height="46"/><use href="#duck" x="50" y="34" width="46" height="46"/><use href="#duck" x="24" y="52" width="50" height="50"/>`,
+ one:`<use href="#apple" x="16" y="10" width="68" height="68"/><text x="50" y="98" text-anchor="middle" font-family="Jua,sans-serif" font-size="22" fill="#1d1b16">1</text>`,
+ tree2:`<use href="#tree" x="14" y="0" width="72" height="86"/><use href="#bird" x="52" y="8" width="34" height="34"/>`,
+ duck1:`<use href="#duck" x="4" y="4" width="92" height="92"/>`,
+ ball1:`<use href="#ball" x="10" y="10" width="80" height="80"/>`,
+ apple2:`<use href="#apple" x="8" y="8" width="84" height="84"/>`,
+ has:`<use href="#box" x="6" y="30" width="62" height="62"/><use href="#ball" x="56" y="44" width="40" height="40"/>`
+};
+document.querySelector(".defs defs").insertAdjacentHTML("beforeend",Object.entries(IC).map(([k,v])=>`<symbol id="${k}" viewBox="0 0 100 100">${v}</symbol>`).join(""));
+
+/* [글자, 낱말, 그림, 메모] */
+const FV=[["에","나무에","tree2","‘~에’는 자리를 말해요"],["의","의자","chair"],["해","해","sun"],["개","개","dog"],["새","새","bird"],["게","게","crab"],["배","배","boat"],["래","노래","notes"],["계","시계","clock","[시게]처럼 읽어도 돼요"],["위","가위","scissors"],["과","사과","apple"],["화","화분","pot"]];
+const FB=[["는","오리는","duck1","낱말 뒤에 붙어요"],["을","공을","ball1","받침 뒤에 붙어요"],["를","사과를","apple2","받침 없는 낱말 뒤에"],["들","오리들","ducks","여럿이면 ‘들’"],["있","있어요","has","[이써요]로 읽어요"],["한","한 개","one"],["인","인형","doll"],["전","전화","phone"],["상","상자","box"],["장","장갑","glove"],["생","생선","fish"],["동","동그라미","circle"],["문","문","door"],["성","성","castle"],["물","물","water"],["집","집","house"],["밥","밥","rice"],["국","국","soup"],["산","산","mountain"],["안","안경","glasses"]];
+const card=([s,w,ic,m])=>`<article class="fc"><svg viewBox="0 0 100 100" role="img" aria-label="${w}"><use href="#${ic}"/></svg><div class="fs">${s}</div><div class="fw">${[...w].map(c=>c===s?`<span class="nw">${c}</span>`:c).join("")}</div>${m?`<div class="fm">${m}</div>`:""}<div class="wb fx"><span class="b t">${s}</span><span class="b t">${s}</span><span class="b"></span></div></article>`;
+const fsheet=(id,tile,title,sub,L,tip)=>`<section class="sheet s4" id="${id}"><span class="no">3단계</span><header class="sh"><div class="tile">${tile}</div><div><h2>${title}</h2><p>${sub}</p></div></header><div class="fcs">${L.map(card).join("")}</div><p class="tip"><b>놀이</b>${tip}</p></section>`;
+document.getElementById("s3").innerHTML=
+ fsheet("s3-1","해","자주 쓰는 겹모음 글자",FV.map(x=>x[0]).join(" "),FV,"그림을 가리고 낱말만 읽어 봐요. 다 읽으면 그림을 열어 맞는지 확인해요.")+
+ fsheet("s3-2","는","자주 쓰는 받침 글자",FB.map(x=>x[0]).join(" "),FB,"‘는 · 을 · 를 · 들’은 책에 아주 많이 나와요. 이야기책에서 이 글자를 찾아 동그라미 쳐 봐요.");
+
+/* 새 글자(받침·겹모음)에 표시 */
+const mark=s=>[...s].map(ch=>{const k=ch.charCodeAt(0)-0xAC00;if(k<0||k>11171)return ch;return (k%28||!JUNG.includes(Math.floor(k/28)%21))?`<span class="nw">${ch}</span>`:ch}).join("");
+document.getElementById("book").innerHTML=BOOKS.map((b,n)=>{
+ const chips=(b.nv.length?`<span>새 모음 ${b.nv.join(" ")}</span>`:"")+(b.nj.length?`<span>새 받침 ${b.nj.join(" ")}</span>`:"");
+ return `<section class="sheet s3 bk" id="${b.id}"><span class="no">부록 · 이야기책 ${n+1}</span>
+ <header class="sh"><div class="tile">${b.tile}</div><div><h2>${n+1}권 ${b.title}</h2><p>${b.sub}</p></div></header>
+ ${chips?`<button class="tog" type="button" id="tog-${b.id}" aria-pressed="false">새 글자 색칠하기</button>`:""}
+ <div class="book">
+ <article class="pg front">${scene(b.cover,"표지: "+b.title)}<div class="tx">${b.title}<small>${b.sub} · ${b.pages.length}쪽</small>${chips?`<div class="chips">${chips}</div>`:""}${b.pre.length?`<div class="pre"><small>먼저 읽어 봐요</small>${b.pre.map(mark).join(" · ")}</div>`:""}</div></article>
+ ${b.pages.map(([o,t,a],i)=>`<article class="pg">${scene(o,a)}<div class="tx">${t.map(l=>`<p>${mark(l)}</p>`).join("")}</div><div class="pn">${i+1}</div></article>`).join("")}
+ </div></section>`}).join("");
+for(const t of document.querySelectorAll(".tog"))t.addEventListener("click",()=>{const on=t.getAttribute("aria-pressed")!=="true";t.setAttribute("aria-pressed",String(on));t.closest(".bk").querySelector(".book").classList.toggle("hl",on)});
+
+/* 받침 소리 */
+document.getElementById("snd").innerHTML=[["[ㄱ]","ㄱ ㅋ"],["[ㄴ]","ㄴ"],["[ㄷ]","ㄷ ㅅ ㅈ ㅊ ㅌ ㅎ"],["[ㄹ]","ㄹ"],["[ㅁ]","ㅁ"],["[ㅂ]","ㅂ ㅍ"],["[ㅇ]","ㅇ"]].map(([s,b])=>`<div><b>${s}</b>받침 ${b}</div>`).join("");
+
+/* 책마다 글자 검사: 허용 밖 글자, 연음, 소리가 바뀌는 받침 */
+for(const b of BOOKS){
+ const V=[...JUNG,...b.v],J=[0,...b.j],bad=[];
+ const txt=[b.title,...b.pre,...b.pages.flatMap(p=>p[1])].join(" ");
+ for(const w of txt.split(/[^가-힣]+/)){
+  const s=[...w].map(ch=>{const k=ch.charCodeAt(0)-0xAC00;return{ch,c:Math.floor(k/588),v:Math.floor(k/28)%21,j:k%28}});
+  s.forEach((x,i)=>{
+   if(!CHO.includes(x.c)||!V.includes(x.v)||!J.includes(x.j))bad.push(x.ch);
+   const y=s[i+1];if(!y||!x.j)return;
+   if(x.j!==21&&y.c===11)bad.push(w+"(연음)");
+   if((x.j===1&&[2,5,6,18].includes(y.c))||(x.j===4&&y.c===5)||(x.j===8&&y.c===2)||([16,21].includes(x.j)&&y.c===5)||([1,17,19].includes(x.j)&&[0,3,7,9,12].includes(y.c)))bad.push(w+"(소리 바뀜)");
+  });
+ }
+ console.log("story-check",b.id,bad.length?bad.join(" "):"OK");
+}
+}
+</script>
+</body>
+</html>
