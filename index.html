@@ -183,7 +183,26 @@ body.nowrite .wr{display:none}
 .plan th,.plan td{border-bottom:1px solid #e6e9ef;padding:8px 6px;text-align:left;vertical-align:top}
 .plan th{color:var(--soft);font-weight:500}
 .plan td:first-child{font-family:Jua,sans-serif;font-size:17px;white-space:nowrap}
-@media print{.done,.pager,.endw,.wtog,.shelf{display:none}.band{break-after:avoid}}
+.pnote{position:sticky;top:0;z-index:6;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:12px 16px;background:var(--ink);color:#fff;font:17px/1.4 "Noto Sans KR",sans-serif;text-align:center}
+.pnote[hidden]{display:none}
+.pnote button{min-height:40px;padding:6px 16px;border-radius:999px;border:0;background:#fff;color:var(--ink);font:15px Jua,sans-serif;cursor:pointer}
+@media print{.done,.pager,.endw,.wtog,.shelf,.pnote{display:none!important}.band{break-after:avoid}body.pall .view{display:block!important}
+ .row{width:calc(var(--n) * 15mm);max-width:100%}
+ .lab{margin:10px 0 4px;font-size:16px}
+ .sh{margin-bottom:4px}.sheet .tile{width:56px;border-radius:14px;font-size:36px}.sh h2{font-size:28px}.sh p{font-size:14px;margin-top:4px}
+ .tip{margin-top:10px;padding:8px 12px;font-size:13px}.tip b{font-size:15px}
+ .words{gap:8px 20px}.wd b{font-size:20px}.wb .b{width:38px;font-size:24px}
+ .fcs{gap:8px}.fc{padding:6px}.fc svg{width:50%}.fs{font-size:34px}.fw{font-size:18px}.fx .b{width:32px;font-size:20px}.fc.ni .fw{font-size:24px;padding:10px 0 4px}
+ .mx{font-size:24px;padding:6px 10px}.mx span{width:40px;height:40px}.mx em{font-size:18px}
+ .cmp td{font-size:24px;padding:3px}.names .n{font-size:12px}
+ .lks{gap:8px}.lk{padding:6px}.lk svg{width:42%}.lk .w{font-size:22px}.lk .s{font-size:18px}
+ .move{font-size:34px}.move .bx{width:56px;height:56px}
+ .sent{gap:6px}.sent div{padding:8px 12px}.sent p{font-size:22px}
+ .sv{padding:6px 12px}.sv b{font-size:28px}
+ .shelfw{display:none}
+ .bk .book{grid-template-columns:1fr 1fr;gap:8mm 6mm}.bk .pg.front{grid-column:1/-1;break-after:page;width:80%;justify-self:center}.bk .pg:nth-child(5){break-after:page}.bk .pg.front .tx{font-size:40px}
+ .band{padding:14px 18px;margin:0 0 10px}.band .tile{width:64px;font-size:40px}.band h2{font-size:32px}.band p{font-size:15px}.prog{display:none}
+ .chart{font-size:15px}.chart th,.chart td{padding:3px 2px}}
 </style>
 </head>
 <body>
@@ -280,6 +299,7 @@ body.nowrite .wr{display:none}
  </defs>
 </svg>
 
+<div class="pnote" id="pnote" hidden><span>전체 인쇄 준비가 됐어요. 인쇄 창이 안 뜨면 <b>Ctrl+P</b>(맥은 ⌘+P)를 눌러 주세요.</span><button type="button" id="pcancel">취소</button></div>
 <nav class="scroll" id="tabs" aria-label="교재 차례"></nav>
 
 <main>
@@ -301,7 +321,7 @@ body.nowrite .wr{display:none}
 
 <div class="view" data-v="books">
  <section class="band" style="--k:#ff6b5a;--kt:#fff"><div class="bi"><div class="tile">책</div><div><p class="tag">부록</p><h2>이야기책 7권</h2><p>단계를 마칠 때마다 한 권씩</p></div></div></section>
- <section class="sheet"><div class="shelf" id="shelf"></div></section>
+ <section class="sheet shelfw"><div class="shelf" id="shelf"></div></section>
  <div id="bookList"></div>
 </div>
 
@@ -334,7 +354,9 @@ body.nowrite .wr{display:none}
  <p style="margin:0">국어 음절 빈도 자료(국립국어원 현대 국어 사용 빈도 조사 등)에서 많이 나오는 받침·겹모음 글자 가운데, 다섯 살이 아는 낱말로 그림을 그릴 수 있는 글자를 골랐어요. ‘는 · 을 · 를 · 의 · 에 · 들 · 있 · 한’은 빈도 최상위권이라 책을 읽으려면 꼭 필요해요. ‘집 · 밥 · 물 · 산’ 같은 글자는 순위보다는 아이가 날마다 쓰는 말이라 넣었어요.</p>
  <h3>인쇄할 때</h3>
  <ul>
-  <li>크롬에서 인쇄할 단계를 연 뒤 Ctrl+P → 용지 A4, ‘배경 그래픽’ 켜기. 지금 보고 있는 단계만 한 장씩 나와요.</li>
+  <li><b>한 단계만</b>: 그 단계를 연 뒤 Ctrl+P. 보고 있는 단계만 나와요.</li>
+  <li><b>전체</b>: 위쪽 ‘전체 인쇄’ 버튼을 눌러요. 처음 화면부터 이야기책까지 모두 나와요(A4 약 70쪽). 인쇄 창이 안 뜨면 버튼을 누른 뒤 Ctrl+P를 눌러요.</li>
+  <li>인쇄 창에서 용지 A4, ‘배경 그래픽’을 켜 주세요. ‘쓰기 칸 숨기기’를 켜 두면 쓰기 칸 없이 읽기만 인쇄돼요.</li>
  </ul>
 </section>
 </div>
@@ -552,14 +574,14 @@ const GV=[
  {t:"ㅟ ㅚ",tile:"위",sub:"우 + 이 → 위 · 오 + 이 → 외",vs:[16,11],p:[["ㅜ","ㅣ","ㅟ","우+이 → 위"],["ㅗ","ㅣ","ㅚ","오+이 → 외"]],
   w:[["가위","scissors"],["귀"],["쥐"],["위"],["최고"],["참외"],["회오리"],["외투"]],
   tip:"ㅟ는 “우-이, 위!” ㅚ는 [웨]처럼 읽어도 맞아요. ‘최고’는 [췌고]로 소리 나도 괜찮아요."},
- {t:"ㅒ ㅖ ㅙ ㅞ",tile:"왜",sub:"얘 · 예 · 왜 · 웨 — 드물게 나오는 겹모음",vs:[3,7,10,15],p:[["ㅑ","ㅣ","ㅒ","야+이 → 얘"],["ㅕ","ㅣ","ㅖ","여+이 → 예"],["ㅗ","ㅐ","ㅙ","오+애 → 왜"],["ㅜ","ㅔ","ㅞ","우+에 → 웨"]],
-  w:[["시계","clock","[시게]로 읽어도 돼요"],["예"],["계단"],["얘기"],["왜?"],["돼지","pig"],["스웨터"]],
+ {t:"ㅒ ㅖ ㅙ ㅞ",tile:"왜",dc:[0,3,9,11,12],sub:"얘 · 예 · 왜 · 웨 — 드물게 나오는 겹모음",vs:[3,7,10,15],p:[["ㅑ","ㅣ","ㅒ","야+이 → 얘"],["ㅕ","ㅣ","ㅖ","여+이 → 예"],["ㅗ","ㅐ","ㅙ","오+애 → 왜"],["ㅜ","ㅔ","ㅞ","우+에 → 웨"]],
+  w:[["시계","clock","[시게]로 읽어도 돼요"],["계단"],["얘기"],["돼지","pig"],["스웨터"]],
   tip:"이 넷은 책에 드물게 나와요. ‘시계’, ‘왜’, ‘돼지’만 알아도 충분해요. 읽기 표는 가볍게 한 번만 읽어요."},
  {t:"ㅢ",tile:"의",sub:"으 + 이 → 의 · 소리가 세 가지",vs:[19],p:[["ㅡ","ㅣ","ㅢ","으+이 → 의"]],
   w:[["의자","chair","맨 앞은 [의]"],["의사","","맨 앞은 [의]"],["무늬","","[무니]"],["희다","","[히다]"],["나의","","[나에]로도 읽어요"]],
   tip:"ㅢ는 소리가 세 가지라 겹모음 가운데 가장 나중에 해요. 맨 앞에서는 [의], 자음 뒤에서는 [이], ‘~의’는 [에]로도 읽어요."}];
 const mix=p=>`<div class="mix">${p.map(([a,b,c,s])=>`<div class="mx"><span>${a}</span>+<span>${b}</span>=<span class="r">${c}</span><em>${s}</em></div>`).join("")}</div>`;
-const S2=GV.map((g,i)=>{const R=g.vs.map(v=>DC.map(c=>syl(c,v)));return sheet(`p2-${i+1}`,g.tile,`겹모음 ${g.t}`,g.sub,
+const S2=GV.map((g,i)=>{const R=g.vs.map(v=>(g.dc||DC).map(c=>syl(c,v)));return sheet(`p2-${i+1}`,g.tile,`겹모음 ${g.t}`,g.sub,
  lab("소리 합치기","앞 모음을 소리 내다가 뒤 모음으로 빨리 미끄러져요")+mix(g.p)+
  lab("소리 내어 읽어요")+R.map(r=>row(r,"m")).join("")+wrap(lab("회색 글자 위에 따라 써요")+R.map(r=>row(r,"t")).join(""))+
  lab("낱말 읽기")+`<div class="fcs">${g.w.map(([w,ic,n])=>wcard(w,ic,ch=>{const d=dec(ch);return d&&g.vs.includes(d.v)},n)).join("")}</div>`,
@@ -601,12 +623,14 @@ const isD=ch=>{const d=dec(ch);return d&&[1,4,8,10,13].includes(d.c)};
 const S6=[
  sheet("p6-1","까","쌍자음 5개","같은 글자 두 개면 목에 힘을 꽉!",
   `<table class="cmp"><thead><tr><th>보통 소리</th><th>바람 훅</th><th>힘 꽉</th></tr></thead><tbody>${DBL.map(([d,n,c,s,a])=>`<tr><td>${syl(s,0)}</td><td>${a==null?"":syl(a,0)}</td><td>${syl(c,0)}</td></tr>`).join("")}</tbody></table>`+
-  lab("쌍자음 이름")+`<div class="names" style="grid-template-columns:repeat(5,minmax(0,1fr))">${DBL.map(([d,n])=>`<span class="n" style="font-size:16px"><b style="font:36px Jua,sans-serif;display:block;color:var(--ink)">${d}</b>${n}</span>`).join("")}</div>`+
+  lab("쌍자음 이름")+`<div class="names" style="grid-template-columns:repeat(5,minmax(0,1fr))">${DBL.map(([d,n])=>`<span class="n" style="font-size:16px"><b style="font:36px Jua,sans-serif;display:block;color:var(--ink)">${d}</b>${n}</span>`).join("")}</div>`,
+  "<b>소리 팁</b>입 앞에 손바닥을 대고 “가-카-까” 해 봐요. ‘카’는 바람이 훅 나오고, ‘까’는 바람 없이 목에 힘이 들어가요."),
+ sheet("p6-2","꼬","쌍자음 읽고 쓰기","까 꺼 꼬 꾸 끼 …",
   lab("소리 내어 읽어요",JA5.join(" "))+DBL.map(([d,n,c])=>row(V5.map(v=>syl(c,v)),"m")).join("")+
   wrap(lab("회색 글자 위에 따라 써요")+DBL.map(([d,n,c])=>row(V5.map(v=>syl(c,v)),"t")).join("")),
-  "<b>소리 팁</b>입 앞에 손바닥을 대고 “가-카-까” 해 봐요. ‘카’는 바람이 훅 나오고, ‘까’는 바람 없이 목에 힘이 들어가요."),
- sheet("p6-2","딸","쌍자음 낱말","빨간 글자가 쌍자음이에요",
-  `<div class="fcs">${[["토끼","rabbit"],["딸기","berry"],["돼지","pig"],["아빠"],["꼬리"],["까치"],["뽀뽀"],["떡"],["또"],["비싸요"],["찌개"],["짜요"]].map(([w,ic])=>wcard(w,ic,isD)).join("")}</div>`,
+  "<b>놀이</b>“까-꺼-꼬-꾸-끼!” 노래처럼 한 줄씩 읽어요."),
+ sheet("p6-3","딸","쌍자음 낱말","빨간 글자가 쌍자음이에요",
+  `<div class="fcs">${[["토끼","rabbit"],["딸기","berry"],["아빠"],["오빠"],["꼬리"],["까치"],["뽀뽀"],["떡"],["또"],["비싸요"],["찌개"],["짜요"]].map(([w,ic])=>wcard(w,ic,isD)).join("")}</div>`,
   "<b>놀이</b>‘불-뿔’, ‘달-딸’, ‘자다-짜다’처럼 한 글자만 바뀌면 뜻이 달라져요. 번갈아 소리 내 봐요.")];
 
 /* 7단계 자주 쓰는 글자 */
@@ -651,7 +675,7 @@ document.getElementById("steps").innerHTML=ST.map(s=>`<a class="step" href="#s${
 document.getElementById("planRows").innerHTML=ST.map(s=>`<tr><td>${s.n} ${s.name}</td><td>${s.sub}</td><td>${s.book?`${s.book}권 ${bk(s.book).title}`:""}</td></tr>`).join("");
 
 /* 탭 */
-document.getElementById("tabs").innerHTML=`<a href="#home">처음</a>${ST.map(s=>`<a href="#s${s.n}" style="--k:${s.k};--kt:${s.kt}"><i>${s.n}</i>${s.name}<small data-tp="${s.n}"></small></a>`).join("")}<a href="#books">이야기책</a><a href="#guide">부모님께</a><button class="wtog" type="button" id="wtog" aria-pressed="false">쓰기 칸 숨기기</button>`;
+document.getElementById("tabs").innerHTML=`<a href="#home">처음</a>${ST.map(s=>`<a href="#s${s.n}" style="--k:${s.k};--kt:${s.kt}"><i>${s.n}</i>${s.name}<small data-tp="${s.n}"></small></a>`).join("")}<a href="#books">이야기책</a><a href="#guide">부모님께</a><button class="wtog" type="button" id="wtog" aria-pressed="false">쓰기 칸 숨기기</button><button class="wtog" type="button" id="pall">전체 인쇄</button>`;
 
 /* 다 했어요 기록 */
 let done=new Set();
@@ -670,6 +694,13 @@ const wt=document.getElementById("wtog");
 const setW=on=>{document.body.classList.toggle("nowrite",on);wt.setAttribute("aria-pressed",String(on));wt.textContent=on?"쓰기 칸 보이기":"쓰기 칸 숨기기"};
 try{setW(localStorage.getItem("hw-nowrite")==="1")}catch(e){}
 wt.addEventListener("click",()=>{const on=!document.body.classList.contains("nowrite");setW(on);try{localStorage.setItem("hw-nowrite",on?"1":"0")}catch(e){}});
+
+/* 전체 인쇄 */
+const pn=document.getElementById("pnote");
+const pOff=()=>{document.body.classList.remove("pall");pn.hidden=true};
+document.getElementById("pall").addEventListener("click",()=>{document.body.classList.add("pall");pn.hidden=false;try{window.print()}catch(e){}});
+document.getElementById("pcancel").addEventListener("click",pOff);
+addEventListener("afterprint",()=>{if(document.body.classList.contains("pall"))pOff()});
 
 /* 화면 바꾸기 */
 const VIEWS=[...document.querySelectorAll(".view")];
